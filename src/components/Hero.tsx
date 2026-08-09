@@ -1,6 +1,7 @@
 import { Link as ScrollLink } from "react-scroll";
 import { Download, ArrowDown } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import BlurText from "./BlurText";
 
 export default function Hero() {
     return (
@@ -8,7 +9,13 @@ export default function Hero() {
         id="hero"
         className="min-h-screen flex flex-col justify-center items-center text-center px-6 fc-white font-secondary"
         >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-10 font-primary">Full Stack Developer</h1>
+            <BlurText
+            text="Full Stack Developer"
+            delay={300}
+            animateBy="words"
+            direction="top"
+            className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-10 font-primary"
+            />
 
             {/* Botones principales */}
             <div className="flex flex-wrap justify-center gap-6 mb-10">
