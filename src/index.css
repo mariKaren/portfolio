@@ -1,27 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --c-black:#16161D;
-  --c-font-white:#efe8f1;
-  --c-purple-primary:#9333EA;
-  --c-purple-secondary:#731cbe;
-  --c-purple-gray:#d8bdd8;
-  --c-purple-black:#29192eaa;
-  --c-purple-black-secondary:#29192ee3;
+@theme {
+  --color-black: #16161d;
+  --color-font-white: #efe8f1;
+  --color-purple-primary: #9333ea;
+  --color-purple-secondary: #731cbe;
+  --color-purple-gray: #d8bdd8;
+  --color-purple-black: #29192eaa;
+  --color-purple-black-secondary: #29192ee3;
+  --color-green-primary: #2dd4bf;
 }
 
 *{
   box-sizing: border-box;
 }
 html{
-  background: var(--c-black);
+  background: var(--color-black);
 }
 
 .font-primary{
   font-family: "Playfair Display", serif;
   font-optical-sizing: auto;
-  font-weight: 700;
   font-style: normal;
 }
 
@@ -36,33 +36,33 @@ html{
 
 @layer utilities {
   .fc-white{
-    color: var(--c-font-white);
+    color: var(--color-font-white);
   }
   .fc-gray{
-    color: var(--c-purple-gray);
+    color: var(--color-purple-gray);
   }
   .fc-purple{
-    color: var(--c-purple-primary);
+    color: var(--color-purple-primary);
   }
   .bg-c-black{
-    background-color: var(--c-black);
+    background-color: var(--color-black);
   }
   .bg-purple-black{
-    background-color: var(--c-purple-black);
+    background-color: var(--color-purple-black);
   }
   .bg-c-purple{
-    background-color: var(--c-purple-primary);
+    background-color: var(--color-purple-primary);
   }
   .bc-purple{
-    border-color: var(--c-purple-primary);
+    border-color: var(--color-purple-primary);
   }
   .hover\:bg-purple-black:hover {
-    background-color: var(--c-purple-black-secondary);
+    background-color: var(--color-purple-black-secondary);
   }
   .hover\:bg-purple-secondary:hover {
-    background-color: var(--c-purple-secondary);
+    background-color: var(--color-purple-secondary);
   }
   .hover\:fc-purple:hover {
-    color: var(--c-purple-primary);
+    color: var(--color-purple-primary);
   }
 }
