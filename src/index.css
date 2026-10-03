@@ -1,22 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-black: #16161d;
-  --color-font-white: #efe8f1;
-  --color-purple-primary: #9333ea;
-  --color-purple-secondary: #731cbe;
-  --color-purple-gray: #d8bdd8;
-  --color-purple-black: #29192eaa;
-  --color-purple-black-secondary: #29192ee3;
-  --color-green-primary: #2dd4bf;
+  /* Tono base (blanco cálido). Cada sección puede redefinirlo con una clase .tone-* */
+  --color-bg: #F5EFEA;          /* fondo */
+  --color-surface: #EAE1DA;     /* marcos de imagen */
+  --color-fg: #1A1515;          /* texto y líneas (con opacidad) */
+  --color-accent: #7A1F2E;      /* acentos, enlaces, marcas */
+  --color-accent-soft: #E6CDD1; /* selección de texto y detalles suaves */
+  --color-wine: #380813;        /* fondo del tono vino; también usado en degradados (footer) */
+}
+
+:root{
+  --header-height: 4rem;
+  --footer-height: 8.25rem;
 }
 
 *{
   box-sizing: border-box;
 }
 html{
-  background: var(--color-black);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+::selection{
+  background: var(--color-accent-soft);
+  color: var(--color-fg);
+}
+
+/*
+  Tonos por sección: cada clase redefine las variables de color y todo lo que
+  hay dentro (bg-bg, text-fg, border-fg/15, text-accent…) se adapta solo.
+*/
+.tone-dark,
+.tone-wine,
+.tone-light {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Negro cálido */
+.tone-dark {
+  --color-bg: #1A1515;
+  --color-surface: #241D1D;
+  --color-fg: #F5EFEA;
+  --color-accent: #C9A57A;     
+  --color-accent-soft: #4C0F1C;
+}
+
+/* Borravino muy oscuro */
+.tone-wine {
+  --color-bg: var(--color-wine);
+  --color-surface: #3A0B15;
+  --color-fg: #F5EFEA;
+  --color-accent: #c0a380;  
+  --color-accent-soft: #260B12;
+}
+
+/* Blanco cálido (igual que el tono base; sirve para usarlo dentro de otro tono) */
+.tone-light {
+  --color-bg: #F5EFEA;
+  --color-surface: #EAE1DA;
+  --color-fg: #1A1515;
+  --color-accent: #7A1F2E;
+  --color-accent-soft: #E6CDD1;
+}
+
+.font-display{
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Texto solo con contorno (hero) */
+.text-outline{
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-fg);
 }
 
 .font-primary{
@@ -32,37 +91,19 @@ html{
   font-style: normal;
 }
 
-/* fc- Font color */
+/* Frase destacada de una sección y h1 de la página de proyecto */
+@utility heading-lead {
+  font-family: "Playfair Display", serif;
+  @apply text-3xl leading-[1.05] text-fg md:text-5xl lg:text-6xl;
+}
 
-@layer utilities {
-  .fc-white{
-    color: var(--color-font-white);
-  }
-  .fc-gray{
-    color: var(--color-purple-gray);
-  }
-  .fc-purple{
-    color: var(--color-purple-primary);
-  }
-  .bg-c-black{
-    background-color: var(--color-black);
-  }
-  .bg-purple-black{
-    background-color: var(--color-purple-black);
-  }
-  .bg-c-purple{
-    background-color: var(--color-purple-primary);
-  }
-  .bc-purple{
-    border-color: var(--color-purple-primary);
-  }
-  .hover\:bg-purple-black:hover {
-    background-color: var(--color-purple-black-secondary);
-  }
-  .hover\:bg-purple-secondary:hover {
-    background-color: var(--color-purple-secondary);
-  }
-  .hover\:fc-purple:hover {
-    color: var(--color-purple-primary);
-  }
+/* h3: título de cada elemento dentro de una sección (puesto, proyecto) */
+@utility heading-item {
+  font-family: "Playfair Display", serif;
+  @apply text-2xl leading-tight text-fg md:text-3xl lg:text-4xl;
+}
+
+/* Párrafo principal */
+@utility body-copy {
+  @apply text-base leading-6 md:leading-8 md:text-lg;
 }
