@@ -9,6 +9,8 @@
   --color-accent: #7A1F2E;      /* acentos, enlaces, marcas */
   --color-accent-soft: #E6CDD1; /* selección de texto y detalles suaves */
   --color-wine: #380813;        /* fondo del tono vino; también usado en degradados (footer) */
+  --text-xxs: 0.65rem;
+  --text-xxs--line-height: calc(1 / 0.625);
 }
 
 :root{
@@ -94,7 +96,7 @@ html{
 /* Frase destacada de una sección y h1 de la página de proyecto */
 @utility heading-lead {
   font-family: "Playfair Display", serif;
-  @apply text-3xl leading-[1.05] text-fg md:text-5xl lg:text-6xl;
+  @apply text-3xl leading-[1.05] text-fg md:text-4xl lg:text-5xl xl:text-6xl;
 }
 
 /* h3: título de cada elemento dentro de una sección (puesto, proyecto) */

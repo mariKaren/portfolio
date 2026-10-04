@@ -60,31 +60,31 @@ export default function FlowingLines({
                     >
                         <stop
                             offset="0%"
-                            stopColor="#3a3a3a"
+                            stopColor="var(--color-fg)"
                             stopOpacity="0.18"
                         />
 
                         <stop
                             offset="45%"
-                            stopColor="#555555"
+                            stopColor="var(--color-fg)"
                             stopOpacity="0.32"
                         />
 
                         <stop
                             offset="72%"
-                            stopColor="#666666"
+                            stopColor="var(--color-accent)"
                             stopOpacity="0.28"
                         />
 
                         <stop
                             offset="88%"
-                            stopColor="#9333ea"
+                            stopColor="var(--color-accent)"
                             stopOpacity="0.22"
                         />
 
                         <stop
                             offset="100%"
-                            stopColor="#9333ea"
+                            stopColor="var(--color-accent)"
                             stopOpacity="0.08"
                         />
                     </linearGradient>
