@@ -1,37 +1,32 @@
 import './App.css';
-import { useState } from 'react';
-import About from './components/About';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
-import Technology from './components/Technology';
-import Contact from './components/Contact';
-import ParticlesEffect from './components/ParticlesEffect';
-import Footer from './components/Footer';
-import LoadingScreen from './components/LoadingScreen';
+import { useCallback, useState } from 'react';
+import { BrowserRouter, Route, Routes} from 'react-router-dom';
+import LoadingScreen from './pages/LoadingScreen';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import PortfolioPage from './pages/PortfolioPage';
+import NotFoundPage from './pages/NotFoundPage';
+import MainLayout from './components/layout/MainLayout';
 
 function App() {
-  const [showLoading, setShowLoading] = useState(true);
+  // La pantalla de carga solo se muestra al entrar por la home, no al abrir un proyecto directamente
+  const [showLoading, setShowLoading] = useState(() => window.location.pathname === '/');
+  const handleLoadingComplete = useCallback(() => setShowLoading(false), []);
+
+  if (showLoading) {
+    return <LoadingScreen onComplete={handleLoadingComplete} />;
+  }
 
   return (
-    <>
-      {showLoading ? (
-        <LoadingScreen onComplete={() => setShowLoading(false)} />
-      ) : (
-        <>
-          <ParticlesEffect />
-          <Header/>
-          <Hero/>
-          <About/>
-          <Technology/>
-          <Projects/>
-          <Contact/>
-          <Footer/>
-        </>
-      )}
-      
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<PortfolioPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App

@@ -1,8 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link as ScrollLink } from "react-scroll";
+import { Link as ScrollLink, animateScroll } from "react-scroll";
 import { Link as RouterLink, useLocation } from "react-router-dom";
+import { HEADER_HEIGHT } from "../../constants/layout";
+import { projects } from "../../constants/projects";
 
 type NavLink = {
     name: string;
@@ -18,7 +20,6 @@ const links: NavLink[] = [
 ];
 
 const EASE = [0.76, 0, 0.24, 1] as const;
-const HEADER_HEIGHT = 64;
 
 interface SectionLinkProps {
     to: string;
@@ -61,7 +62,8 @@ export default function Header() {
     const [pastHero, setPastHero] = useState(false);
     const { pathname } = useLocation();
     const isHome = pathname === "/";
-    const isProjectPage = pathname.startsWith("/projects/");
+    // Solo si el proyecto existe; un slug inválido muestra la 404 y el header queda como en la home
+    const isProjectPage = projects.some((project) => pathname === `/projects/${project.slug}`);
     const prefersReducedMotion = useReducedMotion();
 
     // Bloquea el scroll del body mientras el menú está abierto
@@ -101,11 +103,18 @@ export default function Header() {
                 } ${showHeaderBorder ? "border-fg/10" : "border-transparent"}`}
             />
 
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12">
                 {isHome ? (
-                    <ScrollLink to="hero" smooth={true} duration={1000} className={`${brandClassName} hover:text-fg/80`} onClick={() => setOpen(false)}>
+                    <button
+                        type="button"
+                        className={`${brandClassName} hover:text-fg/80`}
+                        onClick={() => {
+                            setOpen(false);
+                            animateScroll.scrollToTop({ duration: 1000, smooth: true });
+                        }}
+                    >
                         KBM
-                    </ScrollLink>
+                    </button>
                 ) : (
                     <RouterLink to="/" className={`${brandClassName} hover:text-[#F5EFEA]/80`}>
                         KBM
@@ -167,7 +176,7 @@ export default function Header() {
                                         isHome={isHome}
                                         duration={1500}
                                         onClick={() => setOpen(false)}
-                                        className="flex cursor-pointer items-baseline gap-5 pt-5 pb-1 font-primary text-2xl transition-colors duration-300 hover:text-fg"
+                                        className="flex cursor-pointer items-baseline gap-5 pt-5 pb-1 font-primary text-xl transition-colors duration-300 hover:text-fg"
                                         activeClass="text-accent"
                                     >
                                         {link.name}
@@ -181,7 +190,7 @@ export default function Header() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0, transition: { duration: 0.2 } }}
                             transition={{ duration: 0.6, delay: 0.8 }}
-                            className="text-[10px] uppercase tracking-[0.3em] text-fg/60 text-center"
+                            className="text-xxs uppercase tracking-[0.3em] text-fg/60 text-center"
                         >
                             Karen Mari · Full Stack Developer
                         </motion.p>
