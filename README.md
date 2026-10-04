@@ -49,7 +49,7 @@ Puedes ver el sitio desplegado en:
 
 Si quieres ponerte en contacto conmigo, puedes hacerlo a través de:
 
-- ✉️ **Email:** [kbm1999@hotmail.es](kbm1999@hotmail.es)  
+- ✉️ **Email:** [karenbmari@gmail.com](mailto:karenbmari@gmail.com)  
 - 💼 **LinkedIn:** [linkedin.com/in/karen-mari/](https://www.linkedin.com/in/karen-mari/)  
 - 🐙 **GitHub:** [github.com/mariKaren](https://github.com/mariKaren)
 
