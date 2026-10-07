@@ -105,32 +105,37 @@ export default function ProjectDetailPage() {
                         <dt className="text-xxs uppercase tracking-[0.25em] text-fg/60">Stack</dt>
                         <dd className="mt-3 flex flex-wrap gap-2 text-xxs uppercase tracking-[0.16em] text-fg/75">
                         {project.technologies.map((tech) => (
-                            <span key={tech} className="border border-fg/20 px-3 py-2">{tech}</span>
+                            <span key={tech} className="cursor-default border border-fg/20 px-3 py-2 transition-colors duration-300 hover:border-accent/60 hover:text-fg">{tech}</span>
                         ))}
                         </dd>
                     </div>
         
                     {(project.demoUrl || (project.githubUrl && !project.isProfessional) || project.isProfessional) && (
-                        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-fg/15 pt-4">
+                        <div className="flex flex-col gap-3 border-t border-fg/15 pt-4">
                         {project.inactiveNotice && (
-                            <span className="inline-flex w-full items-center gap-2 text-xs text-fg/70">
+                            <span className="inline-flex items-center gap-2 text-xs text-fg/70">
                             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
                             {project.inactiveNotice}
                             </span>
                         )}
-                        {project.demoUrl && (
-                            <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-accent/70 pb-2 text-xs uppercase leading-none tracking-[0.2em] text-fg transition-colors hover:text-accent">
-                            Ver sitio <ExternalLink size={14} />
-                            </a>
-                        )}
-                        {project.githubUrl && !project.isProfessional && (
-                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-accent/70 pb-2 text-xs uppercase leading-none tracking-[0.2em] text-fg transition-colors hover:text-accent">
-                            Código <FaGithub size={14} />
-                            </a>
-                        )}
-                        {project.isProfessional && (
-                            <span className="text-xxs uppercase tracking-[0.2em] text-fg/60">Proyecto profesional · código privado</span>
-                        )}
+                        <div className="flex items-center justify-between gap-6">
+                            {project.isProfessional && (
+                                <span className="flex flex-col gap-1 text-xxs tracking-[0.2em] text-fg/60">
+                                    <span>Proyecto profesional</span>
+                                    <span>Código privado</span>
+                                </span>
+                            )}
+                            {project.githubUrl && !project.isProfessional && (
+                                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border-b border-accent/70 pb-2 text-xs uppercase leading-none tracking-[0.2em] text-fg transition-colors hover:text-accent">
+                                Código <FaGithub size={14} />
+                                </a>
+                            )}
+                            {project.demoUrl && (
+                                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="group/demo ml-auto inline-flex shrink-0 items-center gap-2 border border-fg bg-fg px-5 py-3 text-xs uppercase leading-none tracking-[0.25em] text-wine transition-colors duration-500 hover:border-accent hover:bg-transparent hover:text-fg">
+                                Ver sitio <ExternalLink size={14} className="transition-transform duration-300 group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5" />
+                                </a>
+                            )}
+                        </div>
                         </div>
                     )}
                     </dl>
@@ -142,7 +147,7 @@ export default function ProjectDetailPage() {
                 <div className="mx-auto max-w-7xl">       
                     {/* Galería: carrusel con flechas a los lados, limitado a max-w-4xl para que no domine la página */}
                     {galleryImages.length > 0 && (
-                        <motion.section key={`${slug}-gallery`} {...reveal(0.15)} className="mx-auto mt-16 max-w-4xl" aria-label={`Galería de ${project.title}`} aria-roledescription="carrusel">
+                        <motion.section key={`${slug}-gallery`} {...reveal(0.15)} className="mx-auto mt-12 md:mt-16 max-w-4xl" aria-label={`Galería de ${project.title}`} aria-roledescription="carrusel">
                             <div
                                 className="group relative overflow-hidden rounded-xl border border-fg/15 bg-surface"
                                 onTouchStart={hasMultipleImages ? handleTouchStart : undefined}
@@ -223,7 +228,7 @@ export default function ProjectDetailPage() {
                         )}
 
                     {/* Cuerpo: descripción a la izquierda, puntos clave fijos a la derecha */}
-                    <motion.section key={`${slug}-body`} {...reveal(0.3)} className="mt-20 grid gap-12 border-t border-fg/15 pt-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-24">
+                    <motion.section key={`${slug}-body`} {...reveal(0.3)} className="mt-10 md:mt-16 grid gap-12 border-t border-fg/15 pt-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-24">
                         <div className="body-copy max-w-3xl space-y-6 text-fg/85">
                             {project.description}
                         </div>

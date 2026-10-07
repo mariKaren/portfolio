@@ -15,7 +15,7 @@
 
 :root{
   --header-height: 4rem;
-  --footer-height: 8.25rem;
+  --footer-height: 5.25rem; /* h-21 del footer desde sm */
 }
 
 *{
