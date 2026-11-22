@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import type { ReactNode, Ref } from "react";
+import { motion, useReducedMotion, type MotionStyle } from "framer-motion";
 
 type Tone = "dark" | "wine" | "light";
 
@@ -11,16 +11,21 @@ interface SectionBaseProps {
     className?: string;
     // Capa decorativa absoluta que cubre toda la sección (va fuera del contenedor centrado)
     background?: ReactNode;
+    // Estilos animados (por ejemplo el borde en cúpula de About)
+    style?: MotionStyle;
+    ref?: Ref<HTMLElement>;
     children: ReactNode;
 }
 
-// Estructura común de las secciones: tono, paddings, contenedor centrado y encabezado numerado (h2)
-export function SectionBase({ id, tone, number, label, className = "", background, children }: SectionBaseProps) {
+
+export function SectionBase({ id, tone, number, label, className = "", background, style, ref, children }: SectionBaseProps) {
     const prefersReducedMotion = useReducedMotion();
 
     return (
-        <section
+        <motion.section
+            ref={ref}
             id={id}
+            style={style}
             className={`tone-${tone} relative overflow-hidden px-6 sm:px-8 lg:px-12 py-20 md:py-24 lg:py-32 ${className}`}
         >
             {background}
@@ -40,6 +45,6 @@ export function SectionBase({ id, tone, number, label, className = "", backgroun
 
                 {children}
             </div>
-        </section>
+        </motion.section>
     );
 }

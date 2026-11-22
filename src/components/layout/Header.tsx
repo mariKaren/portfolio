@@ -5,6 +5,7 @@ import { Link as ScrollLink, animateScroll } from "react-scroll";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import { HEADER_HEIGHT } from "../../constants/layout";
 import { projects } from "../../constants/projects";
+import { useIntroReady } from "../../lib/intro";
 
 type NavLink = {
     name: string;
@@ -65,6 +66,8 @@ export default function Header() {
     // Solo si el proyecto existe; un slug inválido muestra la 404 y el header queda como en la home
     const isProjectPage = projects.some((project) => pathname === `/projects/${project.slug}`);
     const prefersReducedMotion = useReducedMotion();
+    // En la home el nav entra junto con el texto del hero, después de la intro
+    const introReady = useIntroReady();
 
     // Bloquea el scroll del body mientras el menú está abierto
     useEffect(() => {
@@ -96,7 +99,11 @@ export default function Header() {
     const showHeaderBorder = pastHero && !open;
 
     return (
-        <header className={`${headerTone} fixed left-0 top-0 z-50 w-full !bg-transparent font-secondary`}>
+        <header
+            className={`${headerTone} fixed left-0 top-0 z-50 w-full !bg-transparent font-secondary transition-opacity duration-700 ease-out ${
+                introReady ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+        >
             <div
                 className={`absolute inset-0 -z-10 border-b transition-[background-color,backdrop-filter,border-color] duration-500 ${
                     showHeaderSurface ? "bg-bg backdrop-blur-lg" : "bg-transparent"

@@ -1,21 +1,34 @@
+import { useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Link as ScrollLink } from "react-scroll";
-
-import FlowingLines from "../ui/FlowingLines";
 import { HEADER_HEIGHT } from "../../constants/layout";
+import { markIntroReady, useIntroReady } from "../../lib/intro";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+// Si la escena 3D tarda o falla, el contenido aparece igual pasado este tiempo
+const INTRO_FALLBACK_MS = 5000;
+
 export default function Hero() {
     const prefersReducedMotion = useReducedMotion();
+    const introReady = useIntroReady();
 
-    // Entrada escalonada
+    useEffect(() => {
+        if (prefersReducedMotion) {
+            markIntroReady();
+            return;
+        }
+        const timeout = window.setTimeout(markIntroReady, INTRO_FALLBACK_MS);
+        return () => window.clearTimeout(timeout);
+    }, [prefersReducedMotion]);
+
+    // Entrada escalonada: arranca cuando estalla el cuadrado de vidrio
     const reveal = (delay: number, y = 24) => ({
-        initial: prefersReducedMotion ? false : { opacity: 0, y },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.9, delay, ease: EASE },
+        initial: { opacity: 0, y: prefersReducedMotion ? 0 : y },
+        animate: introReady ? { opacity: 1, y: 0 } : undefined,
+        transition: { duration: prefersReducedMotion ? 0.3 : 0.9, delay, ease: EASE },
     });
 
     return (
@@ -25,7 +38,6 @@ export default function Hero() {
         >
             {/* Fondo */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(201,165,122,0.05),transparent_35%)]" />
-            <FlowingLines opacity={0.35} />
 
             <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center md:pt-4">
                 {/* Presentación */}
@@ -71,6 +83,7 @@ export default function Hero() {
                                 rel="noopener noreferrer"
                                 className="text-fg/75 transition-colors duration-300 hover:text-accent"
                                 aria-label="GitHub"
+                                data-shard-mask
                             >
                                 <FaGithub size={22} />
                             </a>
@@ -80,6 +93,7 @@ export default function Hero() {
                                 rel="noopener noreferrer"
                                 className="text-fg/75 transition-colors duration-300 hover:text-accent"
                                 aria-label="LinkedIn"
+                                data-shard-mask
                             >
                                 <FaLinkedin size={22} />
                             </a>
@@ -92,6 +106,7 @@ export default function Hero() {
                             smooth
                             duration={1200}
                             offset={-HEADER_HEIGHT}
+                            data-shard-mask
                             className="inline-flex cursor-pointer items-center gap-2 border border-fg bg-fg py-2 px-3 sm:px-5 sm:py-3 text-xxs md:text-xs uppercase tracking-[0.25em] text-bg transition-colors duration-300 hover:bg-wine hover:text-fg hover:border-fg/50"
                         >
                             Ver proyectos
@@ -101,6 +116,7 @@ export default function Hero() {
                         <a
                             href="/cv/Mari_Karen.pdf"
                             download
+                            data-shard-mask
                             className="inline-flex items-center gap-2 border border-fg/35 p-2 text-xxs uppercase tracking-[0.25em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:text-xs sm:px-5 sm:py-3 "
                         >
                             <Download size={16} />
@@ -112,9 +128,9 @@ export default function Hero() {
 
             {/* Indicador de scroll */}
             <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 1.2 }}
+                initial={{ opacity: 0 }}
+                animate={introReady ? { opacity: 1 } : undefined}
+                transition={{ duration: 1, delay: 1 }}
                 className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2"
             >
                 <ScrollLink

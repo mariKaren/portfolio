@@ -1,5 +1,7 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { SectionBase } from "../ui/SectionBase";
+import { getDomeOffset } from "../../constants/dome";
 
 const highlights = [
   { number: "01", title: "Interfaz", technologies: "React · TypeScript" },
@@ -10,13 +12,25 @@ const highlights = [
 export default function About() {
   const prefersReducedMotion = useReducedMotion();
 
+  // Sube sobre el hero como cúpula: la curva se aplana a medida que la sección llega arriba
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollY } = useScroll();
+  const domeRadius = useTransform(scrollY, () => {
+    const section = sectionRef.current;
+    if (!section) return "0px";
+    const offset = getDomeOffset(section.getBoundingClientRect().top, window.innerWidth, window.innerHeight);
+    return `50% ${offset}px`;
+  });
+
   return (
     <SectionBase
+      ref={sectionRef}
       id="about"
       tone="wine"
       number="01"
       label="Sobre mí"
-      className="z-10 flex md:min-h-[min(calc(100svh-var(--header-height)),60rem)] flex-col justify-center"
+      style={{ borderTopLeftRadius: domeRadius, borderTopRightRadius: domeRadius }}
+      className="z-10 shadow-[inset_0_1px_0_rgba(201,165,122,0.35)] flex md:min-h-[min(calc(100svh-var(--header-height)),60rem)] flex-col justify-center"
       background={
         <div className="absolute right-0 top-0 h-full w-1/3 bg-[radial-gradient(circle_at_center,rgba(101,35,43,0.1),transparent_65%)]" />
       }

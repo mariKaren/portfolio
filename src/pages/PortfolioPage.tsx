@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import About from '../components/sections/About';
 import Hero from '../components/sections/Hero';
 import Projects from '../components/sections/Projects';
@@ -7,6 +7,9 @@ import Technology from '../components/sections/Technology';
 import Contact from '../components/sections/Contact';
 import Experience from '../components/sections/Experience';
 import { HEADER_HEIGHT } from '../constants/layout';
+
+// Three.js va en un chunk aparte: el hero se pinta sin esperarlo
+const ShardField = lazy(() => import('../components/three/ShardField'));
 
 // Posición en el documento sin contar transforms (las tarjetas aún tienen el desplazamiento de su animación de entrada)
 function getDocumentTop(element: HTMLElement) {
@@ -46,6 +49,9 @@ export default function PortfolioPage() {
             <div className="relative">
                 <Hero/>
                 <About/>
+                <Suspense fallback={null}>
+                    <ShardField/>
+                </Suspense>
             </div>
             <Experience/>
             <Projects/>
