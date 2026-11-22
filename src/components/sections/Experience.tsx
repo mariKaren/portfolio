@@ -1,15 +1,29 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import type { IconType } from "react-icons";
 import { SiInertia, SiLaravel, SiPhp, SiReact, SiSupabase } from "react-icons/si";
 import { TbApi } from "react-icons/tb";
 import { SectionBase } from "../ui/SectionBase";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 
-// Orden cronológico inverso: la experiencia actual va primero
-const experiences = [
+interface ExperienceItem {
+  period: string;
+  role: string;
+  company: string;
+  mark: string; // versión corta del nombre
+  technologies: { name: string; icon: IconType }[];
+  description: string;
+  details: string[];
+  current: boolean;
+}
+
+
+const experiences: ExperienceItem[] = [
   {
-    period: "MARZO — ACTUALIDAD",
+    period: "Marzo — Actualidad",
     role: "Desarrolladora Full Stack",
     company: "beon.Worldwide",
+    mark: "beon.",
     technologies: [
       { name: "React", icon: SiReact },
       { name: "Supabase", icon: SiSupabase },
@@ -22,9 +36,10 @@ const experiences = [
     current: true,
   },
   {
-    period: "NOVIEMBRE 2025 — MARZO 2026",
+    period: "Noviembre 2025 — Marzo 2026",
     role: "Desarrolladora Full Stack",
     company: "EBIS Business Techschool",
+    mark: "EBIS",
     technologies: [
       { name: "PHP", icon: SiPhp },
       { name: "React", icon: SiReact },
@@ -37,108 +52,124 @@ const experiences = [
   },
 ];
 
+// Separación entre el borde superior de cada tarjeta apilada (deja ver la anterior)
+const STACK_STEP_REM = 1.75;
+
+interface ExperienceCardProps {
+  experience: ExperienceItem;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  animate: boolean;
+  stacked: boolean; // desktop: las tarjetas se apilan, así que la de abajo se achica y oscurece
+}
+
+function ExperienceCard({ experience, index, total, progress, animate, stacked }: ExperienceCardProps) {
+  // Desde que la tarjeta llega arriba hasta el final de la pila se achica y oscurece un poco,
+  // así la siguiente se lee encima. La última no cambia.
+  const start = index / total;
+  const scale = useTransform(progress, [start, 1], [1, 1 - (total - 1 - index) * 0.05]);
+  const shade = useTransform(progress, [start, 1], [0, (total - 1 - index) * 0.35]);
+  const isLast = index === total - 1;
+
+  return (
+    <div
+      className={`md:sticky ${isLast ? "" : "md:mb-[30vh]"}`}
+      style={{ top: `calc(var(--header-height) + 2rem + ${index * STACK_STEP_REM}rem)` }}
+    >
+      <motion.article
+        initial={animate ? { opacity: 0, y: 32 } : false}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.15 }}
+        style={stacked ? { scale } : undefined}
+        className={`${experience.current ? "tone-wine" : "tone-dark"} relative origin-top overflow-hidden px-6 py-8 shadow-[0_-24px_60px_-36px_rgba(26,21,21,0.55)] sm:px-10 sm:py-10 md:min-h-[min(34rem,calc(100svh-var(--header-height)-6rem))] lg:px-14 lg:py-12`}
+      >
+        {/* Nombre de la empresa como marca de agua */}
+        <span
+          aria-hidden="true"
+          className="text-outline pointer-events-none absolute -bottom-[0.18em] right-4 select-none whitespace-nowrap font-display text-[clamp(6rem,18vw,15rem)] uppercase leading-none opacity-15"
+        >
+          {experience.mark}
+        </span>
+
+        <div className="relative flex h-full flex-col gap-8 md:gap-10">
+          <header className="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold uppercase tracking-[0.2em]">
+            <span className="text-accent">{experience.period}</span>
+            <span className="flex items-center gap-3 text-fg/60">
+              {experience.current && (
+                <span className="flex items-center gap-2 text-fg">
+                  <span className="relative flex h-2 w-2">
+                    {animate && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />}
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
+                  Actual
+                </span>
+              )}
+              <span>
+                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </span>
+            </span>
+          </header>
+
+          <div>
+            <h3 className="heading-item">{experience.role}</h3>
+            <p className="mt-2 text-lg text-fg/85 md:text-xl">{experience.company}</p>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-[1fr_16rem] lg:gap-16">
+            <p className="body-copy max-w-2xl text-fg/90">{experience.description}</p>
+
+            <ul className="space-y-3 text-[0.95rem] leading-6 text-fg/85 lg:border-l lg:border-fg/15 lg:pl-8">
+              {experience.details.map((detail) => (
+                <li key={detail} className="flex items-start gap-3">
+                  <span className="mt-[0.6rem] h-1 w-1 shrink-0 bg-accent" />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ul className="flex flex-wrap gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-fg/85 md:mt-auto">
+            {experience.technologies.map(({ name, icon: Icon }) => (
+              <li key={name} className="flex items-center gap-2 border border-fg/25 px-3 py-1.5">
+                <Icon aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Sombra que oscurece la tarjeta cuando otra se apila encima */}
+        {stacked && <motion.div aria-hidden="true" style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-[#0d0a0a]" />}
+      </motion.article>
+    </div>
+  );
+}
+
 export default function Experience() {
   const prefersReducedMotion = useReducedMotion();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
-  // Avance del scroll sobre la línea de tiempo: 0 cuando su inicio llega al 60% de la pantalla, 1 cuando llega el final
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 60%", "end 60%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
-  const dotTop = useTransform(progress, (value) => `${value * 100}%`);
+  // Avance del scroll sobre toda la pila: 0 cuando arranca, 1 cuando termina
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
 
   return (
     <SectionBase id="experience" tone="light" number="02" label="Experiencia">
-
-        {/* Línea de tiempo: la línea vertical cae en el centro del gap (11rem + 4rem / 2 = 13rem) */}
-        <div ref={timelineRef} className="relative">
-          <div className="absolute bottom-0 left-[13rem] top-2 hidden w-px bg-fg/15 md:block">
-            {/* Tramo recorrido y punto que late: bajan con el scroll */}
-            <motion.div style={{ scaleY: progress }} className="absolute inset-0 origin-top bg-accent/60" />
-            <motion.span style={{ top: dotTop }} className="absolute left-1/2 flex h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2">
-              {!prefersReducedMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              )}
-              <span className="relative inline-flex h-full w-full rounded-full bg-accent" />
-            </motion.span>
-          </div>
-
-          <div className="space-y-16 md:space-y-24">
-            {experiences.map((experience, index) => (
-              <motion.article
-                key={experience.company}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.12, ease: "easeOut" }}
-                viewport={{ once: true, amount: 0.2 }}
-                className="relative grid gap-6 md:grid-cols-[11rem_1fr] md:gap-x-16"
-              >
-                {/* Punto fijo sobre la línea; la experiencia actual va rellena */}
-                <span className={`absolute left-[12.75rem] top-[0.35rem] hidden h-2 w-2 rounded-full md:block ${experience.current ? "bg-accent" : "border border-fg/45 bg-bg"}`} />
-
-                <p className="flex flex-row flex-wrap gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent md:flex-col">
-                  {experience.period.split(" — ").map((part, partIndex) => (
-                    <span key={part}>{partIndex > 0 && "— "}{part}</span>
-                  ))}
-                </p>
-
-                <div className="border-t border-fg/15 pt-6 md:border-t-0 md:pt-0">
-                  <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[1fr_16rem] lg:items-center lg:gap-16">
-                    <div>
-                      <h3 className="heading-item">
-                        {experience.role}
-                      </h3>
-                      <p className="mt-2 text-lg text-fg/85">{experience.company}</p>
-                    </div>
-
-                    {/* Mobile y tablet: cajitas con el nombre */}
-                    <ul className="flex flex-wrap gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-fg/85 lg:hidden">
-                      {experience.technologies.map(({ name }) => (
-                        <li key={name} className="border border-fg/25 px-3 py-1.5">
-                          {name}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Desktop: iconos centrados*/}
-                    <ul className="hidden items-center justify-center gap-5 pl-8 text-fg/80 lg:flex">
-                      {experience.technologies.map(({ name, icon: Icon }) => (
-                        <li key={name} className="group/tech relative">
-                          <Icon
-                            aria-hidden="true"
-                            className="h-7 w-7 transition duration-300 group-hover/tech:-translate-y-0.5 group-hover/tech:text-accent"
-                          />
-                          <span className="sr-only">{name}</span>
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-accent opacity-0 transition-opacity duration-300 group-hover/tech:opacity-100"
-                          >
-                            {name}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Descripción a la izquierda, foco a la derecha */}
-                  <div className="mt-5 md:mt-8 grid gap-5 lg:grid-cols-[1fr_16rem] lg:gap-16">
-                    <p className="body-copy max-w-3xl text-fg/90">
-                      {experience.description}
-                    </p>
-
-                    <ul className="space-y-3 text-[0.95rem] leading-6 text-fg/85 lg:border-l lg:border-fg/15 lg:pl-8">
-                      {experience.details.map((detail) => (
-                        <li key={detail} className="flex items-start gap-3">
-                          <span className="mt-[0.6rem] h-1 w-1 shrink-0 bg-accent" />
-                          {detail}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
+      <div ref={stackRef} className="relative space-y-6 md:space-y-0">
+        {experiences.map((experience, index) => (
+          <ExperienceCard
+            key={experience.company}
+            experience={experience}
+            index={index}
+            total={experiences.length}
+            progress={scrollYProgress}
+            animate={!prefersReducedMotion}
+            stacked={isDesktop && !prefersReducedMotion}
+          />
+        ))}
+      </div>
     </SectionBase>
   );
 }

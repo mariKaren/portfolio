@@ -26,7 +26,7 @@ export function SectionBase({ id, tone, number, label, className = "", backgroun
             ref={ref}
             id={id}
             style={style}
-            className={`tone-${tone} relative overflow-hidden px-6 sm:px-8 lg:px-12 py-20 md:py-24 lg:py-32 ${className}`}
+            className={`tone-${tone} relative overflow-clip px-6 sm:px-8 lg:px-12 py-20 md:py-24 lg:py-32 ${className}`}
         >
             {background}
 
