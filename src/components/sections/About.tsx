@@ -1,13 +1,22 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { SectionBase } from "../ui/SectionBase";
 import { getDomeOffset } from "../../constants/dome";
 
-const highlights = [
-  { number: "01", title: "Interfaz", technologies: "React · TypeScript" },
-  { number: "02", title: "Lógica", technologies: "Laravel · APIs" },
-  { number: "03", title: "Datos", technologies: "Supabase · MySQL" },
-];
+const LEAD = "La lógica que no se ve y el detalle que sí.";
+
+// Palabra que sube desde una máscara según el avance del scroll (el padding inferior deja ver los descendentes)
+function RevealWord({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
+  const y = useTransform(progress, range, ["110%", "0%"]);
+
+  return (
+    <span className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top">
+      <motion.span style={{ y }} className="inline-block">
+        {word}
+      </motion.span>
+    </span>
+  );
+}
 
 export default function About() {
   const prefersReducedMotion = useReducedMotion();
@@ -20,6 +29,17 @@ export default function About() {
     if (!section) return "0px";
     const offset = getDomeOffset(section.getBoundingClientRect().top, window.innerWidth, window.innerHeight);
     return `50% ${offset}px`;
+  });
+
+  // La frase se revela palabra por palabra mientras la cúpula se aplana
+  const { scrollYProgress: leadProgress } = useScroll({ target: sectionRef, offset: ["start 80%", "start 15%"] });
+  const words = LEAD.split(" ");
+
+  const fadeUp = (delay: number) => ({
+    initial: prefersReducedMotion ? false : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, delay, ease: "easeOut" as const },
+    viewport: { once: true, amount: 0.25 },
   });
 
   return (
@@ -35,71 +55,32 @@ export default function About() {
         <div className="absolute right-0 top-0 h-full w-1/3 bg-[radial-gradient(circle_at_center,rgba(101,35,43,0.1),transparent_65%)]" />
       }
     >
+      <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-24">
+        {/* Frase corta y protagonista: más grande que el heading-lead del resto de las secciones */}
+        <p className="font-primary text-5xl leading-[1.02] text-fg md:text-6xl lg:text-7xl xl:text-[5.5rem]">
+          {prefersReducedMotion
+            ? LEAD
+            : words.map((word, index) => {
+                const start = (index / words.length) * 0.7;
+                return (
+                  <span key={index}>
+                    <RevealWord word={word} progress={leadProgress} range={[start, start + 0.3]} />
+                    {index < words.length - 1 && " "}
+                  </span>
+                );
+              })}
+        </p>
 
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-24">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            viewport={{ once: true, amount: 0.25 }}
-          >
-            <p className="heading-lead xl:max-w-3xl ">
-              Apasionada por la lógica detrás de cada desarrollo y el detalle en cada píxel.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
-            viewport={{ once: true, amount: 0.25 }}
-            className="flex flex-col justify-end"
-          >
-            <p className="body-copy xl:max-w-lg text-fg/85 lg:text-center">
-              Mi pasión por el código nace de las matemáticas y la resolución de problemas. Como desarrolladora Full Stack en beon.Worldwide, combino una lógica backend sólida en Laravel con el cuidado por la estética y el rendimiento en el frontend con React.
-            </p>
-
-        
-          </motion.div>
-        </div>
-
-        <div className="mt-14 md:mt-16 lg:mt-20 grid grid-cols-1 gap-6 border-t border-fg/15 pt-5 lg:grid-cols-3 lg:gap-12">
-          <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true, amount: 0.25 }}
-          className="flex items-center"
-          >
-            <span className="text-xs tracking-[0.18em] text-fg/70">
-              Máster en Full Stack Development
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            viewport={{ once: true, amount: 0.25 }}
-            className="lg:col-span-2"
-          >
-            <ul className="flex flex-wrap justify-start gap-2 text-left text-xxs uppercase tracking-[0.16em] text-fg/75 lg:justify-end">
-              <li
-                    className="border-b border-fg/20 px-3 py-2 transition-colors hover:border-accent/60 hover:text-fg"
-                  >
-                    Stack principal
-                  </li>
-              {highlights.map((highlight) => (
-                <li
-                  key={highlight.number}
-                  className="border border-fg/20 px-3 py-2 transition-colors hover:border-accent/60 hover:text-fg"
-                >
-                  {highlight.technologies}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
+        <motion.div {...fadeUp(0.2)} className="flex flex-col justify-center gap-6">
+          <p className="body-copy text-fg/85 xl:max-w-lg">
+            Mi pasión por el código nace de las matemáticas y la resolución de problemas. Como desarrolladora Full Stack en beon.Worldwide, combino una lógica backend sólida en Laravel con el cuidado por la estética y el rendimiento en el frontend con React.
+          </p>
+          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-fg/70">
+            <span aria-hidden="true" className="h-px w-6 bg-accent" />
+            Máster en Full Stack Development
+          </p>
+        </motion.div>
+      </div>
     </SectionBase>
   );
 }
