@@ -11,12 +11,7 @@ import crm02 from "../assets/projects/crm/crm-1.avif";
 import crm03 from "../assets/projects/crm/crm-2.avif";
 import crm04 from "../assets/projects/crm/crm-3.avif";
 
-import bwc from "../assets/projects/bwc/bwc.avif";
-import bwc01 from "../assets/projects/bwc/bwc-01.avif";
-import bwc02 from "../assets/projects/bwc/bwc-02.avif";
-import bwc03 from "../assets/projects/bwc/bwc-03.avif";
 
-import mlj from "../assets/projects/mlj.png";
 import lga from "../assets/projects/lga.avif";
 
 export interface Project {
@@ -40,9 +35,85 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "la-gran-audicion",
+    image: lga,
+    number: "01",
+    category: "Web pública · Plataforma de castings",
+    title: "La Gran Audición",
+    summary:
+      "La web pública del programa y beCasting, la plataforma privada con la que se gestiona todo el casting: candidaturas, audiciones, votaciones y citaciones.",
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Resend",
+    ],
+    demoUrl: "https://www.lagranaudicion.com/",
+    isProfessional: true,
+    role: "Desarrollo full-stack",
+    details: [
+      "Desarrollo de la nueva web pública",
+      "Gestión de candidaturas y audiciones",
+      "Citaciones por ciudad y horario",
+      "Roles, permisos y votaciones",
+    ],
+    description: (
+      <>
+        <h3 className="font-primary text-2xl text-fg md:text-3xl">La web · React + Supabase</h3>
+
+        <p>
+          Desarrollé la nueva web pública de La Gran Audición junto con el
+          equipo de diseño, construida con React y Supabase.
+        </p>
+
+        <h3 className="pt-4 font-primary text-2xl text-fg md:text-3xl">beCasting · plataforma privada · Next.js + Supabase</h3>
+
+        <p className="text-sm text-fg/60">
+          Es un sistema interno, por eso no hay capturas ni acceso público.
+        </p>
+
+        <p>
+          Formé parte del equipo encargado de construir beCasting, la
+          plataforma de gestión de castings desarrollada para La Gran
+          Audición. El sistema centraliza las candidaturas, fichas de
+          participantes, votaciones, citaciones, audiciones y comunicación con
+          los candidatos durante todo el proceso de selección.
+        </p>
+
+        <p>
+          Mi trabajo estuvo centrado principalmente en el panel de
+          administración y en la gestión del proceso de audiciones. Participé
+          en la creación del sistema de citaciones por ciudad y franja
+          horaria, incluyendo cupos, permisos, filtros y notificaciones, así
+          como en las herramientas necesarias para controlar el estado de cada
+          candidatura.
+        </p>
+
+        <p>
+          También trabajé en la ficha y gestión de candidatos, el sistema de
+          notas y votaciones, la subida de vídeos, analítica y diferentes
+          funcionalidades del formulario de inscripción. El objetivo era que
+          el equipo pudiera gestionar todo el proceso desde un único entorno
+          sin duplicar información ni depender de procesos manuales.
+        </p>
+
+        <p>
+          A nivel backend, participé en la definición de estructuras de base
+          de datos, migraciones, funciones y permisos mediante Supabase y
+          PostgreSQL. También trabajé en la integración de los diferentes
+          flujos de comunicación y notificaciones necesarios durante las
+          distintas fases del casting.
+        </p>
+      </>
+    ),
+  },
+
+  {
     slug: "beon-motor",
     image: motor,
-    number: "01",
+    number: "02",
     category: "Web corporativa · Multi-idioma",
     title: "Beon Motor",
     summary:
@@ -90,67 +161,6 @@ export const projects: Project[] = [
           También trabajé en la implementación multi-idioma, SEO,
           accesibilidad, formularios, aspectos legales y diferentes
           funcionalidades de gestión y configuración mediante Supabase.
-        </p>
-      </>
-    ),
-  },
-
-  {
-    slug: "casting",
-    image: lga,
-    number: "02",
-    category: "Plataforma web · Gestión de castings",
-    title: "Casting",
-    summary:
-      "Plataforma de gestión de castings para La Gran Audición, con candidaturas, audiciones, votaciones, citaciones y comunicación con participantes.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "Resend",
-    ],
-    demoUrl: "https://www.lagranaudicion.com/",
-    isProfessional: true,
-    role: "Desarrollo full-stack",
-    details: [
-      "Gestión de candidaturas y audiciones",
-      "Citaciones por ciudad y horario",
-      "Roles, permisos y votaciones",
-    ],
-    description: (
-      <>
-        <p>
-          Formé parte del equipo encargado de construir beCasting, la
-          plataforma de gestión de castings desarrollada para La Gran
-          Audición. El sistema centraliza las candidaturas, fichas de
-          participantes, votaciones, citaciones, audiciones y comunicación con
-          los candidatos durante todo el proceso de selección.
-        </p>
-
-        <p>
-          Mi trabajo estuvo centrado principalmente en el panel de
-          administración y en la gestión del proceso de audiciones. Participé
-          en la creación del sistema de citaciones por ciudad y franja
-          horaria, incluyendo cupos, permisos, filtros y notificaciones, así
-          como en las herramientas necesarias para controlar el estado de cada
-          candidatura.
-        </p>
-
-        <p>
-          También trabajé en la ficha y gestión de candidatos, el sistema de
-          notas y votaciones, la subida de vídeos, analítica y diferentes
-          funcionalidades del formulario de inscripción. El objetivo era que
-          el equipo pudiera gestionar todo el proceso desde un único entorno
-          sin duplicar información ni depender de procesos manuales.
-        </p>
-
-        <p>
-          A nivel backend, participé en la definición de estructuras de base
-          de datos, migraciones, funciones y permisos mediante Supabase y
-          PostgreSQL. También trabajé en la integración de los diferentes
-          flujos de comunicación y notificaciones necesarios durante las
-          distintas fases del casting.
         </p>
       </>
     ),
@@ -368,89 +378,6 @@ export const projects: Project[] = [
           proyecto, presupuestos ON/OFF y un tablero kanban para entregas. El
           foco estaba en que la interfaz dejara claro el estado real del
           negocio, con contexto operativo y sin ruido innecesario.
-        </p>
-      </>
-    ),
-  },
-
-  {
-    slug: "book-worms-club",
-    number: "06",
-    category: "Web corporativa · Producto digital",
-    title: "Book Worms Club",
-    summary:
-      "Plataforma full-stack para descubrir libros: catálogo, reseñas, wishlist y panel de administración por roles.",
-    image: bwc,
-    gallery: [bwc, bwc01, bwc02, bwc03],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "PHP",
-      "MySQL",
-      "Laravel",
-    ],
-    githubUrl: "https://github.com/mariKaren/bwcProyectoFinal",
-    role: "Desarrollo full-stack",
-    details: [
-      "Autenticación por roles",
-      "Wishlist y reseñas",
-      "Panel de administración",
-    ],
-    description: (
-      <>
-        <p>
-          Aplicación <strong>Full-Stack</strong> para la gestión y
-          descubrimiento de libros. Cuenta con un sistema de{" "}
-          <strong>autenticación</strong> por roles (Usuario/Admin) mediante
-          Laravel Sanctum, permitiendo a los lectores administrar su{" "}
-          <strong>wishlist</strong> y escribir <strong>reseñas</strong>,
-          mientras que los administradores moderan el contenido y gestionan el
-          catálogo (CRUD de libros y autores) a través de un{" "}
-          <strong>panel de control</strong> dedicado.
-        </p>
-      </>
-    ),
-  },
-
-  {
-    slug: "my-little-joke",
-    number: "07",
-    category: "Aplicación web · API",
-    title: "My Little Joke",
-    summary:
-      "Aplicación React para explorar bromas de JokeAPI: filtros por categoría, favoritos, bloqueos y paginación.",
-    image: mlj,
-    technologies: [
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "JokeAPI",
-      "SweetAlert2",
-    ],
-    githubUrl: "https://github.com/mariKaren/myLittleJoke.git",
-    demoUrl: "https://mylittlejoke.netlify.app/",
-    role: "Desarrollo frontend",
-    details: [
-      "Consumo de API",
-      "Favoritos y bloqueos",
-      "Paginación y control de peticiones",
-    ],
-    description: (
-      <>
-        <p>
-          <strong>MyLittleJoke</strong> es una app web creada con{" "}
-          <strong>React, TypeScript</strong> y{" "}
-          <strong>TailwindCSS</strong> que se conecta a la{" "}
-          <strong>JokeAPI</strong> para mostrar bromas por categoría. Permite
-          guardar favoritas, bloquear las no deseadas y cuenta con una 404 con
-          humor 🎭.
-        </p>
-
-        <p>
-          Incluye paginación, control de peticiones y alertas interactivas con{" "}
-          <strong>SweetAlert2</strong>, además de diferentes estados de
-          navegación y gestión de la información recibida desde la API.
         </p>
       </>
     ),

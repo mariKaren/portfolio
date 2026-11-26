@@ -69,7 +69,9 @@ function ExperienceCard({ experience, index, total, progress, animate, stacked }
   // así la siguiente se lee encima. La última no cambia.
   const start = index / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - 1 - index) * 0.05]);
-  const shade = useTransform(progress, [start, 1], [0, (total - 1 - index) * 0.35]);
+  // Con función y no con rangos: Framer acelera opacity + scroll con ScrollTimeline y en ese caso ignora el rango
+  const maxShade = (total - 1 - index) * 0.35;
+  const shade = useTransform(progress, (value) => Math.min(Math.max((value - start) / (1 - start), 0), 1) * maxShade);
   const isLast = index === total - 1;
 
   return (
@@ -94,23 +96,7 @@ function ExperienceCard({ experience, index, total, progress, animate, stacked }
         </span>
 
         <div className="relative flex h-full flex-col gap-8 md:gap-10">
-          <header className="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold uppercase tracking-[0.2em]">
-            <span className="text-accent">{experience.period}</span>
-            <span className="flex items-center gap-3 text-fg/60">
-              {experience.current && (
-                <span className="flex items-center gap-2 text-fg">
-                  <span className="relative flex h-2 w-2">
-                    {animate && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />}
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                  </span>
-                  Actual
-                </span>
-              )}
-              <span>
-                {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-              </span>
-            </span>
-          </header>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{experience.period}</p>
 
           <div>
             <h3 className="heading-item">{experience.role}</h3>

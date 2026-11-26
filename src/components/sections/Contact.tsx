@@ -17,7 +17,7 @@ const contactLinks: ContactLink[] = [
     { label: "Email", value: "karenbmari@gmail.com", href: "mailto:karenbmari@gmail.com", icon: <Mail size={20} /> },
     { label: "LinkedIn", value: "in/karen-mari", href: "https://www.linkedin.com/in/karen-mari/", icon: <FaLinkedin size={20} />, external: true },
     { label: "GitHub", value: "mariKaren", href: "https://github.com/mariKaren", icon: <FaGithub size={20} />, external: true },
-    { label: "CV", value: "Descargar PDF", href: "/cv/Mari_Karen.pdf", icon: <Download size={20} />, download: true },
+    { label: "CV", value: "Descargar PDF", href: "/cv/MariKaren.pdf", icon: <Download size={20} />, download: true },
 ];
 
 export default function Contact() {

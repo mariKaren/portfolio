@@ -114,7 +114,7 @@ export default function Hero() {
                         </ScrollLink>
 
                         <a
-                            href="/cv/Mari_Karen.pdf"
+                            href="/cv/MariKaren.pdf"
                             download
                             data-shard-mask
                             className="inline-flex items-center gap-2 border border-fg/35 p-2 text-xxs uppercase tracking-[0.25em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:text-xs sm:px-5 sm:py-3 "
