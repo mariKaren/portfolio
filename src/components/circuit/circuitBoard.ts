@@ -39,7 +39,9 @@ const START_Y = 300; // cerca del primer chip: el primer tramo es corto
 export const FIRST_STOP_WEIGHT = 0.4;
 // Margen para dar por llegada la corriente a un chip: el suavizado se acerca de forma asintótica y sin margen tardaría en "llegar"
 const ARRIVAL_MARGIN = 0.04;
-export const totalScrollWeight = (count: number) => FIRST_STOP_WEIGHT + count;
+// Tramo extra al final: con la corriente ya en contacto, la escena sigue fija un rato antes de soltarse
+const END_HOLD_WEIGHT = 0.6;
+export const totalScrollWeight = (count: number) => FIRST_STOP_WEIGHT + count + END_HOLD_WEIGHT;
 // Avance del scroll (0–1) en el que la corriente llega a cada chip
 export const chipProgress = (index: number, count: number) => (FIRST_STOP_WEIGHT + index) / totalScrollWeight(count);
 
@@ -311,7 +313,8 @@ export function createCircuit({ canvas, count, getTarget, onActive, reducedMotio
     function draw() {
         const stops = [0, ...layout.chips.map((chip) => chip.s), layout.meta.s];
         // Cada tramo entre chips ocupa el mismo scroll, sin importar el largo de la pista; el primero es más corto
-        const weighted = progress * totalScrollWeight(count);
+        // Durante el tramo final la corriente se queda en contacto
+        const weighted = Math.min(progress * totalScrollWeight(count), FIRST_STOP_WEIGHT + count);
         const index = weighted < FIRST_STOP_WEIGHT ? 0 : Math.min(1 + Math.floor(weighted - FIRST_STOP_WEIGHT), stops.length - 2);
         const local = index === 0 ? weighted / FIRST_STOP_WEIGHT : weighted - FIRST_STOP_WEIGHT - (index - 1);
         const headS = stops[index] + (stops[index + 1] - stops[index]) * Math.min(local, 1);
